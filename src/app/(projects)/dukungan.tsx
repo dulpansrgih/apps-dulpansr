@@ -11,7 +11,7 @@ interface DukunganProps {
 
 const translations = {
   id: {
-    button: 'Dukungan',
+    button: 'Dukung Dulpansr',
     title: 'Dukungan sukarela',
     intro:
       'Jika Anda berkenan, dukungan sukarela dapat disampaikan lewat QRIS berikut. Tidak ada kewajiban untuk memberi dukungan.',
@@ -27,7 +27,7 @@ const translations = {
     close: 'Tutup',
   },
   en: {
-    button: 'Support',
+    button: 'Support Dulpansr',
     title: 'Voluntary support',
     intro:
       'If you wish, you can offer voluntary support through QRIS below. There is no obligation to contribute.',
@@ -72,8 +72,8 @@ export function Dukungan({ language }: DukunganProps) {
         onClick={() => setIsOpen(true)}
         className="home-cta home-cta-support group"
       >
-        <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-slate-100 text-slate-600 transition-colors group-hover:bg-slate-200 dark:bg-white/[0.06] dark:text-slate-300 dark:group-hover:bg-white/[0.1]">
-          <Heart className="h-4 w-4" />
+        <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-rose-100 text-rose-600 transition-colors group-hover:bg-rose-200 dark:bg-rose-400/15 dark:text-rose-300 dark:group-hover:bg-rose-400/25">
+          <Heart className="home-support-heart h-4 w-4 transition-transform group-hover:scale-110" />
         </span>
         <span>{copy.button}</span>
         <ArrowRight className="ml-1 h-4 w-4 text-slate-400 transition-transform group-hover:translate-x-1 dark:text-slate-500" />
