@@ -1,0 +1,445 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body {
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.home-page {
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgb(219 234 254 / 38%), transparent 42rem),
+    radial-gradient(ellipse at 100% 42%, rgb(224 231 255 / 24%), transparent 34rem);
+  background-size: 180% 180%;
+  animation: home-background-drift 18s ease-in-out infinite alternate;
+}
+
+.dark .home-page {
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgb(30 64 175 / 16%), transparent 42rem),
+    radial-gradient(ellipse at 100% 42%, rgb(49 46 129 / 12%), transparent 34rem);
+}
+
+.home-page,
+.donation-dialog {
+  scrollbar-color: transparent transparent;
+  scrollbar-width: thin;
+}
+
+.home-page::-webkit-scrollbar,
+.donation-dialog::-webkit-scrollbar {
+  width: 8px;
+}
+
+.home-page::-webkit-scrollbar-track,
+.donation-dialog::-webkit-scrollbar-track,
+.home-page::-webkit-scrollbar-thumb,
+.donation-dialog::-webkit-scrollbar-thumb {
+  background: transparent;
+}
+
+.home-project-carousel {
+  scrollbar-color: transparent transparent;
+  scrollbar-width: none;
+}
+
+.home-project-carousel::-webkit-scrollbar {
+  height: 0;
+  background: transparent;
+}
+
+.home-project-carousel::-webkit-scrollbar-thumb {
+  background: transparent;
+}
+
+.home-platform-notes {
+  scrollbar-color: transparent transparent;
+  scrollbar-width: none;
+}
+
+.home-platform-notes::-webkit-scrollbar {
+  display: none;
+}
+
+.home-platform-notes:focus-visible {
+  border-radius: 9999px;
+  outline: 2px solid rgb(59 130 246 / 65%);
+  outline-offset: 3px;
+}
+
+.home-swipe-arrow {
+  animation: home-swipe-nudge 1.4s ease-in-out infinite;
+}
+
+.home-platform-scroll-hint {
+  display: none;
+}
+
+@media (max-width: 479px) {
+  .home-platform-scroll-hint {
+    display: flex;
+  }
+}
+
+.font-display {
+  font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+}
+
+.home-reveal {
+  animation: home-reveal 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.home-reveal-delay-1 {
+  animation-delay: 120ms;
+}
+
+.home-reveal-delay-2 {
+  animation-delay: 220ms;
+}
+
+.home-orbit {
+  animation: home-orbit 18s ease-in-out infinite alternate;
+}
+
+.home-float {
+  animation: home-float 7s ease-in-out infinite;
+}
+
+.home-brand-wordmark {
+  background-image: linear-gradient(110deg, #0f172a 0%, #2563eb 45%, #7c3aed 72%, #0f172a 100%);
+  background-position: 0% 50%;
+  background-size: 220% 100%;
+  background-clip: text;
+  color: transparent;
+  animation: home-brand-shimmer 7s ease-in-out infinite alternate;
+}
+
+.dark .home-brand-wordmark {
+  background-image: linear-gradient(110deg, #f8fafc 0%, #93c5fd 45%, #c4b5fd 72%, #f8fafc 100%);
+}
+
+.home-platform-note {
+  box-shadow: 0 5px 16px rgb(15 23 42 / 4%);
+}
+
+.home-platform-dot {
+  box-shadow: 0 0 0 0 rgb(59 130 246 / 45%);
+  animation: home-dot-pulse 2.2s ease-out infinite;
+}
+
+.home-copy-highlight {
+  color: #1d4ed8;
+  font-weight: 700;
+}
+
+.dark .home-copy-highlight {
+  color: #93c5fd;
+}
+
+.home-dashboard-cta {
+  background-image: linear-gradient(110deg, #101b2c 0%, #24466f 48%, #101b2c 100%);
+  background-size: 220% 100%;
+  animation: home-button-glow 5s ease-in-out infinite;
+}
+
+.dark .home-dashboard-cta {
+  background-image: linear-gradient(110deg, #f8fafc 0%, #bfdbfe 48%, #f8fafc 100%);
+}
+
+.project-icon-tile {
+  transition:
+    transform 240ms ease,
+    box-shadow 240ms ease;
+}
+
+.home-service-card:hover .project-icon-tile {
+  transform: translateY(-2px) rotate(-4deg) scale(1.04);
+  box-shadow: 0 8px 18px rgb(15 23 42 / 10%);
+}
+
+.home-product-link-icon {
+  transition: transform 220ms ease;
+}
+
+.group:hover .home-product-link-icon {
+  transform: translate(2px, -2px);
+}
+
+.home-cta {
+  transition:
+    transform 220ms ease,
+    box-shadow 220ms ease,
+    background-color 220ms ease,
+    border-color 220ms ease;
+}
+
+.home-cta:hover {
+  transform: translateY(-2px);
+}
+
+.home-cta:focus-visible {
+  outline: 2px solid #3b82f6;
+  outline-offset: 3px;
+}
+
+.home-cta-primary,
+.home-cta-secondary,
+.home-cta-support {
+  display: inline-flex;
+  min-height: 46px;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  border: 1px solid transparent;
+  border-radius: 0.875rem;
+  padding: 0.75rem 1.125rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.home-cta-primary {
+  background: #101b2c;
+  color: #fff;
+  box-shadow: 0 8px 24px rgb(15 23 42 / 12%);
+}
+
+.home-cta-primary:hover {
+  background: #1d3554;
+  box-shadow: 0 12px 28px rgb(15 23 42 / 18%);
+}
+
+.home-cta-secondary {
+  border-color: rgb(148 163 184 / 30%);
+  background: rgb(255 255 255 / 70%);
+  color: #334155;
+}
+
+.home-cta-secondary:hover {
+  border-color: rgb(148 163 184 / 55%);
+  background: #fff;
+  box-shadow: 0 8px 24px rgb(15 23 42 / 8%);
+}
+
+.home-cta-support {
+  gap: 0.75rem;
+  border-color: rgb(148 163 184 / 24%);
+  background: linear-gradient(135deg, #fff 0%, #f8fafc 100%);
+  padding: 0.375rem 0.875rem 0.375rem 0.375rem;
+  color: #1e293b;
+  box-shadow: 0 8px 24px rgb(15 23 42 / 6%);
+}
+
+.home-cta-support:hover {
+  border-color: rgb(100 116 139 / 35%);
+  background: linear-gradient(135deg, #fff 0%, #f1f5f9 100%);
+  box-shadow: 0 12px 28px rgb(15 23 42 / 8%);
+}
+
+.dark .home-cta-primary {
+  background: #f8fafc;
+  color: #101b2c;
+}
+
+.dark .home-cta-primary:hover {
+  background: #dbeafe;
+}
+
+.dark .home-cta-secondary {
+  border-color: rgb(255 255 255 / 12%);
+  background: rgb(255 255 255 / 4%);
+  color: #e2e8f0;
+}
+
+.dark .home-cta-secondary:hover {
+  border-color: rgb(255 255 255 / 24%);
+  background: rgb(255 255 255 / 8%);
+}
+
+.dark .home-cta-support {
+  border-color: rgb(255 255 255 / 12%);
+  background: linear-gradient(135deg, rgb(255 255 255 / 7%), rgb(255 255 255 / 3%));
+  color: #f1f5f9;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 14%);
+}
+
+.dark .home-cta-support:hover {
+  border-color: rgb(148 163 184 / 30%);
+  background: linear-gradient(135deg, rgb(255 255 255 / 9%), rgb(255 255 255 / 4%));
+  box-shadow: 0 12px 30px rgb(0 0 0 / 20%);
+}
+
+.home-service-card {
+  animation: home-card-reveal 650ms ease-out both;
+  transition:
+    transform 240ms ease,
+    border-color 240ms ease,
+    box-shadow 240ms ease;
+}
+
+.home-featured-card {
+  transition:
+    transform 280ms ease,
+    box-shadow 280ms ease;
+}
+
+.home-featured-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 32px 80px rgb(15 35 65 / 22%);
+}
+
+.home-featured-card:focus-visible {
+  outline: 3px solid #60a5fa;
+  outline-offset: 4px;
+}
+
+.home-service-card:nth-child(2) {
+  animation-delay: 100ms;
+}
+
+.home-service-card:nth-child(3) {
+  animation-delay: 200ms;
+}
+
+.home-service-card:hover {
+  transform: translateY(-4px);
+  border-color: rgb(148 163 184 / 55%);
+  box-shadow: 0 16px 38px rgb(15 23 42 / 8%);
+}
+
+.dark .home-service-card:hover {
+  border-color: rgb(148 163 184 / 35%);
+  box-shadow: 0 16px 38px rgb(0 0 0 / 20%);
+}
+
+@keyframes home-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes home-orbit {
+  from {
+    transform: rotate(-8deg) scale(0.98);
+  }
+
+  to {
+    transform: rotate(8deg) scale(1.03);
+  }
+}
+
+@keyframes home-card-reveal {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes home-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes home-background-drift {
+  from {
+    background-position: 0% 0%;
+  }
+
+  to {
+    background-position: 100% 80%;
+  }
+}
+
+@keyframes home-brand-shimmer {
+  from {
+    background-position: 0% 50%;
+  }
+
+  to {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes home-button-glow {
+  from {
+    background-position: 0% 50%;
+  }
+
+  to {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes home-dot-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgb(59 130 246 / 45%);
+  }
+
+  70%,
+  100% {
+    box-shadow: 0 0 0 5px rgb(59 130 246 / 0%);
+  }
+}
+
+@keyframes home-swipe-nudge {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+
+  50% {
+    transform: translateX(3px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-reveal,
+  .home-page,
+  .home-brand-wordmark,
+  .home-platform-dot,
+  .home-dashboard-cta,
+  .home-swipe-arrow,
+  .home-orbit,
+  .home-float,
+  .home-service-card,
+  .home-featured-card {
+    animation: none;
+  }
+
+  .home-cta,
+  .home-service-card,
+  .home-featured-card,
+  .project-icon-tile,
+  .home-product-link-icon {
+    transition: none;
+  }
+}
+
+.donation-dialog::backdrop {
+  background: rgb(2 6 23 / 58%);
+  backdrop-filter: blur(4px);
+}
